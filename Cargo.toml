@@ -1,0 +1,57 @@
+[package]
+name = "tanki-calendar"
+version = "0.2.8"
+edition = "2024"
+description = "Tanki Calendar Assistant for Windows"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+fastrand = "2"
+chrono = { version = "0.4", features = ["serde"] }
+directories = "6"
+httpdate = "1"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["chrono"] }
+
+[target.'cfg(windows)'.dependencies]
+base64 = "0.23"
+futures-util = { version = "0.3", features = ["sink"] }
+tokio-tungstenite = "0.29"
+tray-icon = { version = "0.28", default-features = false }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["io-util", "net", "test-util"] }
+
+[profile.dev.build-override]
+opt-level = 1
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = "symbols"
+
+[profile.release.build-override]
+opt-level = 1
